@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt &amp; Signal — Lanterns of the Drowned Coast</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0b1d26;color:#f3e9d2;font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+  #app{width:1280px;height:720px;margin:0 auto;position:relative;background:radial-gradient(1200px 600px at 30% 0%,#17404f,#0b1d26 70%)}
+  header{height:58px;display:flex;align-items:center;gap:18px;padding:0 18px;border-bottom:2px solid #c9973f;background:linear-gradient(#12303d,#0d2530)}
+  header h1{font-size:27px;letter-spacing:2px;color:#ffd98a;text-shadow:0 2px 0 #5a3c10}
+  header .sub{font-style:italic;color:#b9d6d2;font-size:14px}
+  #objective{margin-left:auto;text-align:right;font-size:15px;color:#ffe9b8}
+  #objective b{color:#ffd98a}
+  main{display:flex;height:662px}
+  #boardWrap{position:relative;width:916px;padding:10px}
+  canvas{display:block;border:3px solid #c9973f;border-radius:8px;box-shadow:0 10px 30px #000a;background:#123}
+  aside{width:364px;padding:12px 14px 10px 4px;display:flex;flex-direction:column;gap:9px}
+  .panel{background:#102b36ee;border:1px solid #c9973f88;border-radius:8px;padding:9px 11px}
+  .panel h2{font-size:13px;letter-spacing:2px;color:#ffd98a;text-transform:uppercase;margin-bottom:6px}
+  #turnOrder{display:flex;gap:5px}
+  .chip{flex:1;min-width:0;overflow:hidden;text-align:center;border-radius:6px;padding:4px 0;font-size:10px;line-height:1.15;border:2px solid transparent;background:#1a3d4a}
+  .chip .face{font-size:16px;display:block}
+  .chip.foe{background:#4a2430}
+  .chip.now{border-color:#ffd98a;background:#6b4d16;color:#fff3d6;transform:translateY(-2px)}
+  .chip.done{opacity:.38}
+  #unitCard{min-height:118px}
+  #unitCard .name{font-size:21px;color:#fff3d6}
+  #unitCard .cls{color:#9fd8d2;font-style:italic;font-size:13px}
+  .bar{height:13px;background:#07151c;border:1px solid #c9973f;border-radius:7px;overflow:hidden;margin:5px 0}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#57c785,#b7e26b)}
+  .bar.energy i{background:linear-gradient(90deg,#3fa7d6,#9be7ff)}
+  .stats{display:flex;gap:12px;font-size:14px}
+  .stats b{color:#ffd98a}
+  #forecast{min-height:64px;font-size:14px;line-height:1.35}
+  #forecast .big{font-size:18px;color:#ffb199}
+  #actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  button{font-family:inherit;font-size:15px;padding:9px 6px;border-radius:7px;border:1px solid #c9973f;background:linear-gradient(#27586b,#173d4d);color:#ffe9b8;cursor:pointer}
+  button:hover:not(:disabled){background:linear-gradient(#33738c,#1d4c61)}
+  button:disabled{opacity:.38;cursor:default}
+  button.primary{background:linear-gradient(#b07d24,#7c5510);color:#fff8e6;font-weight:bold}
+  button.armed{outline:3px solid #ff8a66}
+  #log{flex:1;overflow:hidden;font-size:13.5px;line-height:1.45;color:#cfe6e0}
+  #log div:first-child{color:#fff3d6}
+  #overlay{position:absolute;inset:58px 0 0 0;display:none;align-items:center;justify-content:center;background:#06141acc;z-index:5}
+  #overlay.show{display:flex}
+  .card{width:640px;text-align:center;background:#102b36;border:2px solid #c9973f;border-radius:14px;padding:34px 44px;box-shadow:0 24px 60px #000}
+  .card h2{font-size:42px;color:#ffd98a;letter-spacing:2px;margin-bottom:8px}
+  .card p{font-size:17px;line-height:1.55;color:#e8f0e4;margin-bottom:14px}
+  .card .row{display:flex;gap:10px;justify-content:center}
+  .card button{padding:12px 22px;font-size:17px}
+  .keys{font-size:13px;color:#9fb8b2}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>SALT &amp; SIGNAL</h1>
+    <div class="sub">Lanterns of the Drowned Coast</div>
+    <div id="objective"></div>
+  </header>
+  <main>
+    <div id="boardWrap"><canvas id="board" width="896" height="640"></canvas></div>
+    <aside>
+      <section class="panel"><h2>Turn order — initiative</h2><div id="turnOrder"></div></section>
+      <section class="panel" id="unitCard"></section>
+      <section class="panel"><h2>Combat forecast</h2><div id="forecast">Hover an enemy in range to preview damage, hit chance and counterattack.</div></section>
+      <div id="actions">
+        <button id="btnAttack">⚔ Attack</button>
+        <button id="btnAbility">✦ Ability</button>
+        <button id="btnWait">◷ Wait / Guard</button>
+        <button id="btnUndo">↩ Undo move</button>
+        <button id="btnEnd" class="primary">End turn ▸</button>
+        <button id="btnHelp">? How to play</button>
+      </div>
+      <section class="panel" id="log"></section>
+    </aside>
+  </main>
+  <div id="overlay"><div class="card" id="overlayCard"></div></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
